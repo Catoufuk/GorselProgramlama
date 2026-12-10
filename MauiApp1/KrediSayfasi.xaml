@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.KrediSayfasi"
+             Title="Kredi Hesaplama"
+             BackgroundColor="#0F172A">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+
+            <Label Text="Kredi Hesaplama"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="#F8FAFC" />
+
+            <!-- Kredi Türü Seçimi -->
+            <Label Text="Kredi Türü" TextColor="#CBD5E1" FontSize="14" />
+            <Picker x:Name="KrediTuruPicker"
+                    Title="Kredi türü seçiniz"
+                    TextColor="#F8FAFC"
+                    TitleColor="#94A3B8"
+                    BackgroundColor="#1E293B">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>İhtiyaç Kredisi</x:String>
+                        <x:String>Konut Kredisi</x:String>
+                        <x:String>Taşıt Kredisi</x:String>
+                        <x:String>Ticari Kredisi</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <!-- Kredi Tutarı -->
+            <Label Text="Kredi Tutarı (TL)" TextColor="#CBD5E1" FontSize="14" />
+            <Entry x:Name="TutarEntry"
+                   Placeholder="Örn: 10000"
+                   PlaceholderColor="#64748B"
+                   TextColor="#F8FAFC"
+                   BackgroundColor="#1E293B"
+                   Keyboard="Numeric" />
+
+            <!-- Yıllık Faiz Oranı -->
+            <Label Text="Yıllık Faiz Oranı (%)" TextColor="#CBD5E1" FontSize="14" />
+            <Entry x:Name="FaizOraniEntry"
+                   Placeholder="Örn: 18"
+                   PlaceholderColor="#64748B"
+                   TextColor="#F8FAFC"
+                   BackgroundColor="#1E293B"
+                   Keyboard="Numeric" />
+
+            <!-- Vade (Ay) Slider + Değer Etiketi -->
+            <HorizontalStackLayout Spacing="8">
+                <Label Text="Vade (Ay):" TextColor="#CBD5E1" FontSize="14" VerticalOptions="Center" />
+                <Label x:Name="VadeDegerLabel"
+                       Text="12 Ay"
+                       TextColor="#D4AF37"
+                       FontAttributes="Bold"
+                       FontSize="15"
+                       VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <Slider x:Name="VadeSlider"
+                    Minimum="1"
+                    Maximum="120"
+                    Value="12"
+                    MinimumTrackColor="#D4AF37"
+                    MaximumTrackColor="#334155"
+                    ThumbColor="#F8FAFC"
+                    ValueChanged="OnVadeSliderValueChanged" />
+
+            <!-- Hesapla Butonu -->
+            <Button x:Name="HesaplaButton"
+                    Text="Hesapla"
+                    BackgroundColor="#D4AF37"
+                    TextColor="#0F172A"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    HeightRequest="48"
+                    Clicked="OnHesaplaClicked" />
+
+            <!-- Sonuç Alanı -->
+            <Border BackgroundColor="#1E293B"
+                    Stroke="#334155"
+                    StrokeThickness="1"
+                    Padding="16"
+                    Margin="0,6,0,0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="12" />
+                </Border.StrokeShape>
+                <Label x:Name="SonucLabel"
+                       Text="Henüz hesaplama yapılmadı."
+                       TextColor="#F8FAFC"
+                       FontSize="15"
+                       LineBreakMode="WordWrap" />
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

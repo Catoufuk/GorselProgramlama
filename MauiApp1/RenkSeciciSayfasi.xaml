@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.RenkSeciciSayfasi"
+             Title="Renk Seçici">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+
+            <Border BackgroundColor="#CC0F172A"
+                    Stroke="#334155"
+                    StrokeThickness="1"
+                    Padding="18">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="14" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="RGB Renk Seçici"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="#F8FAFC" />
+
+                    <!-- Kırmızı (Red) -->
+                    <HorizontalStackLayout Spacing="8">
+                        <Label Text="Kırmızı (R):" TextColor="#FCA5A5" FontSize="14" />
+                        <Label x:Name="RedDegerLabel" Text="0" TextColor="#F8FAFC" FontAttributes="Bold" />
+                    </HorizontalStackLayout>
+                    <Slider x:Name="RedSlider"
+                            Minimum="0"
+                            Maximum="255"
+                            Value="0"
+                            MinimumTrackColor="#EF4444"
+                            MaximumTrackColor="#334155"
+                            ThumbColor="#F8FAFC"
+                            ValueChanged="OnRenkSliderDegisti" />
+
+                    <!-- Yeşil (Green) -->
+                    <HorizontalStackLayout Spacing="8">
+                        <Label Text="Yeşil (G):" TextColor="#86EFAC" FontSize="14" />
+                        <Label x:Name="GreenDegerLabel" Text="0" TextColor="#F8FAFC" FontAttributes="Bold" />
+                    </HorizontalStackLayout>
+                    <Slider x:Name="GreenSlider"
+                            Minimum="0"
+                            Maximum="255"
+                            Value="0"
+                            MinimumTrackColor="#22C55E"
+                            MaximumTrackColor="#334155"
+                            ThumbColor="#F8FAFC"
+                            ValueChanged="OnRenkSliderDegisti" />
+
+                    <!-- Mavi (Blue) -->
+                    <HorizontalStackLayout Spacing="8">
+                        <Label Text="Mavi (B):" TextColor="#93C5FD" FontSize="14" />
+                        <Label x:Name="BlueDegerLabel" Text="0" TextColor="#F8FAFC" FontAttributes="Bold" />
+                    </HorizontalStackLayout>
+                    <Slider x:Name="BlueSlider"
+                            Minimum="0"
+                            Maximum="255"
+                            Value="0"
+                            MinimumTrackColor="#3B82F6"
+                            MaximumTrackColor="#334155"
+                            ThumbColor="#F8FAFC"
+                            ValueChanged="OnRenkSliderDegisti" />
+
+                    <!-- Oluşturulan #RRGGBB Kodu -->
+                    <Label x:Name="RenkKoduLabel"
+                           Text="#000000"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="#D4AF37"
+                           HorizontalTextAlignment="Center"
+                           Margin="0,6,0,0" />
+
+                    <!-- Butonlar: Kopyala ve Rastgele Renk -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,4,0,0">
+                        <Button x:Name="KopyalaButton"
+                                Grid.Column="0"
+                                Text="Kopyala"
+                                BackgroundColor="#D4AF37"
+                                TextColor="#0F172A"
+                                FontAttributes="Bold"
+                                CornerRadius="10"
+                                Clicked="OnKopyalaClicked" />
+
+                        <Button x:Name="RastgeleButton"
+                                Grid.Column="1"
+                                Text="Rastgele Renk"
+                                BackgroundColor="#334155"
+                                TextColor="#F8FAFC"
+                                FontAttributes="Bold"
+                                CornerRadius="10"
+                                Clicked="OnRastgeleRenkClicked" />
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

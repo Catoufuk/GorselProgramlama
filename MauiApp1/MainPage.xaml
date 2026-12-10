@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.MainPage"
+             Title="Ana Sayfa"
+             BackgroundColor="#0F172A">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="28" Spacing="18" VerticalOptions="Center" HorizontalOptions="Center">
+
+            <!-- Öğrenci profil resmi -->
+            <Border Stroke="#D4AF37"
+                    StrokeThickness="2"
+                    HeightRequest="160"
+                    WidthRequest="160"
+                    HorizontalOptions="Center"
+                    BackgroundColor="#1E293B">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="80" />
+                </Border.StrokeShape>
+                <Image x:Name="ProfilResmiImage"
+                       Source="profil.png"
+                       Aspect="AspectFill" />
+            </Border>
+
+            <!-- Öğrenci adı ve soyadı -->
+            <Label x:Name="AdSoyadLabel"
+                   Text="Abdulaziz Çato"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="#F8FAFC"
+                   HorizontalTextAlignment="Center" />
+
+            <!-- Bölüm ve ders bilgisi -->
+            <Label Text="Bartın Üniversitesi - Bilgisayar Mühendisliği"
+                   FontSize="15"
+                   TextColor="#CBD5E1"
+                   HorizontalTextAlignment="Center" />
+
+            <Label Text="BSM352 Görsel Programlama - Ödev 2"
+                   FontSize="13"
+                   TextColor="#D4AF37"
+                   HorizontalTextAlignment="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
